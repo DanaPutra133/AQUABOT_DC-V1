@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 
 const cooldown = 3600000; 
@@ -15,7 +16,7 @@ function clockString(ms) {
     return [h, m, s].map(v => v.toString().padStart(2, '0')).join(':');
 }
 
-module.exports = {
+export default {
   prefix: "merampok",
   category: "rpg",
   aliases: ["rob", "rampok"],

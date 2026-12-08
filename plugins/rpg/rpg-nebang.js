@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 const cooldown = 15 * 60 * 1000; //15 menit
 
@@ -12,7 +13,7 @@ function msToTime(duration) {
     return `${hours} jam ${minutes} menit ${seconds} detik`;
 }
 
-module.exports = {
+export default {
   prefix: "nebang",
   category: "rpg",
   aliases: [],

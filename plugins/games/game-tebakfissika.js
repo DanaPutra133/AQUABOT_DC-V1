@@ -1,7 +1,8 @@
-const { EmbedBuilder } = require('discord.js');
-const fetch = require('node-fetch');
-const config = require("../../config");
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import fetch from 'node-fetch';
+import config from '../../config.js';
+import api from '../../services/api-handler.js';
+
 
 // --- Konfigurasi Game ---
 const gameSessions = new Map();
@@ -22,7 +23,7 @@ async function fetchQuestion() {
     }
 }
 
-module.exports = {
+export default {
   prefix: "fisika",
   category: "game",
   aliases: ["fska"], // fska sekarang menjadi alias untuk bantuan

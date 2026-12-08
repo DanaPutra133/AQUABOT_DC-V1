@@ -1,6 +1,7 @@
-const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } = require('discord.js');
-const api = require('../../api_handler.js');
-const { shopItems } = require('./rpg-shop.js');
+import { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } from 'discord.js';
+import api from '../../services/api-handler.js';
+import { shopItems } from "./rpg-shop.js";
+
 
 // ==================== PUSAT DATA CRAFTING ====================
 // Untuk mengubah resep atau menambah item, cukup edit di sini!
@@ -67,7 +68,7 @@ const recipes = {
 };
 // =================================================================
 
-module.exports = {
+export default {
   prefix: "craft",
   category: "rpg",
   aliases: ["blacksmith", "crafting"],

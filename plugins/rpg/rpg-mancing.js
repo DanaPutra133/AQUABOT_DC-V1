@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 const activeMissions = new Set();
 const cooldown = 180000; 
@@ -12,7 +13,7 @@ function formatTime(ms) {
     return `${m} menit ${s} detik`;
 }
 
-module.exports = {
+export default {
   prefix: "mancing",
   category: "rpg",
   aliases: ["memancing", "fish"],

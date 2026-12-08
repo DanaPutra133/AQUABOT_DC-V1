@@ -1,9 +1,10 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 const JAIL_TIME = 24 * 60 * 60 * 1000; 
 
-module.exports = {
+export default {
   prefix: "penjara",
   category: "rpg",
   aliases: ["jail"],

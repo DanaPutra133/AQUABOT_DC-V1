@@ -1,8 +1,9 @@
-const { EmbedBuilder } = require('discord.js');
-// [DIPERBARUI] Mengimpor handler API Anda, bukan database lokal
-const api = require('../../api_handler.js'); 
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
 
-module.exports = {
+// [DIPERBARUI] Mengimpor handler API Anda, bukan database lokal
+
+export default {
   prefix: "balance",
   category: "economy",
   aliases: ["bal", "money", "limit", "diamond"],

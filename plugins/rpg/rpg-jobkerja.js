@@ -1,6 +1,8 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
-const levelHandler = require('../../level_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+import levelHandler from '../../services/level-handler.js';
+import { MOTOR_GRADES } from "./rpg-motor.js";
+
 
 // ==================== PUSAT DATA PEKERJAAN ====================
 // Hadiah sekarang berupa nilai maksimal yang bisa didapat secara acak
@@ -64,7 +66,7 @@ function msToTime(ms) {
     return [h, m, s].map(v => v.toString().padStart(2, '0')).join(':');
 }
 
-module.exports = {
+export default {
   prefix: "job",
   category: "rpg",
   aliases: ["pekerjaan"],
@@ -136,13 +138,7 @@ module.exports = {
                 if (!motor || !motor.status || typeof motor.motorGrade !== "string") {
                     return message.reply("Kamu harus punya motor aktif untuk bekerja sebagai Gojek! Beli di `!motor buy <grade>`.");
                 }
-                let MOTOR_GRADES;
-                try {
-                    MOTOR_GRADES = require('./rpg-motor.js').MOTOR_GRADES;
-                } catch (e) {
-                    return message.reply("Terjadi error internal pada data motor.");
-                }
-                const gradeData = MOTOR_GRADES && MOTOR_GRADES[motor.motorGrade];
+                const gradeData = MOTOR_GRADES[motor.motorGrade];
                 if (!gradeData) {
                     return message.reply("Data motor tidak valid. Silakan jual motor lama dan beli ulang.");
                 }

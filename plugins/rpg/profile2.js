@@ -1,6 +1,7 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
-const { expForNextLevel } = require('../../level_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+import { expForNextLevel } from "../../services/level-handler.js";
+
 
 /**
  * Membuat progress bar teks sederhana.
@@ -12,7 +13,7 @@ function createProgressBar(currentValue, maxValue, size = 10) {
     return `[${'█'.repeat(progress)}${'▒'.repeat(emptyProgress)}]`;
 }
 
-module.exports = {
+export default {
   // Ganti 'data' SlashCommandBuilder dengan properti command biasa
   prefix: "profile",
   aliases: ["me"], // Alias agar bisa dipanggil dengan !p atau !stat

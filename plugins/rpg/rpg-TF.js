@@ -1,6 +1,7 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
-const config = require('../../config.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+import config from '../../config.js';
+
 
 
 const transferableItems = {
@@ -20,7 +21,7 @@ const transferableItems = {
     iron: { name: 'Besi', emoji: '🔩' }
 };
 
-module.exports = {
+export default {
   prefix: "transfer",
   category: "economy",
   aliases: ["tf"],

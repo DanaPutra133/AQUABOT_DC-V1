@@ -1,9 +1,11 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+import { MOTOR_GRADES } from "./rpg-motor.js";
+
 
 const COOLDOWN_ANTAR = 15 * 60 * 1000; // 15 menit
 
-module.exports = {
+export default {
   prefix: "antar",
   category: "rpg",
   aliases: [],
@@ -25,13 +27,7 @@ module.exports = {
     if (!motor || !motor.status || typeof motor.motorGrade !== "string") {
       return message.reply("Kamu harus punya motor aktif untuk antar! Beli di `!motor buy <grade>`.");
     }
-    let MOTOR_GRADES;
-    try {
-      MOTOR_GRADES = require('./rpg-motor.js').MOTOR_GRADES;
-    } catch (e) {
-      return message.reply("Terjadi error internal pada data motor.");
-    }
-    const gradeData = MOTOR_GRADES && MOTOR_GRADES[motor.motorGrade];
+    const gradeData = MOTOR_GRADES[motor.motorGrade];
     if (!gradeData) {
       return message.reply("Data motor tidak valid. Silakan jual motor lama dan beli ulang.");
     }

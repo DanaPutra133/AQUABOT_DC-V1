@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 // Biaya per durability point
 const REPAIR_COST = {
@@ -22,7 +23,7 @@ const MAX_DURABILITY = {
     katana: 40
 };
 
-module.exports = {
+export default {
   prefix: "repair",
   category: "rpg",
   aliases: ["perbaiki"],

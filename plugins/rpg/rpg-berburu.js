@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 // Set untuk melacak pengguna yang sedang menjalankan misi
 const activeMissions = new Set();
@@ -18,7 +19,7 @@ const huntLoot = {
     kerbau: { max: 1, emoji: '🐃' },
 };
 
-module.exports = {
+export default {
   prefix: "berburu",
   category: "rpg",
   aliases: ["hunt"],

@@ -1,6 +1,7 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
-const levelHandler = require('../../level_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+import levelHandler from '../../services/level-handler.js';
+
 
 
 const JOBS_DATA = {
@@ -20,7 +21,7 @@ function msToTime(ms) {
     return [h, m, s].map(v => v.toString().padStart(2, '0')).join(':');
 }
 
-module.exports = {
+export default {
   prefix: "job",
   category: "rpg",
   aliases: ["pekerjaan"],

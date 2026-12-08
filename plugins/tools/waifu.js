@@ -1,4 +1,4 @@
-const {
+import {
   EmbedBuilder,
   ActionRowBuilder,
   ButtonBuilder,
@@ -6,11 +6,12 @@ const {
   ComponentType,
   AttachmentBuilder,
   StringSelectMenuBuilder,
-} = require("discord.js");
-const axios = require("axios");
-const config = require("../../config");
-const waifuLimiter = require("../../waifuLimitManager");
-const { createCanvas, loadImage } = require("canvas");
+} from "discord.js";
+import axios from 'axios';
+import config from '../../config.js';
+import waifuLimiter from '../../services/waifu-limit-manager.js';
+import { createCanvas, loadImage } from 'canvas';
+import api from "../../services/api-handler.js";
 
 const API_BASE = "/features/waifus";
 
@@ -193,7 +194,6 @@ async function presentWaifu(originalMessage, author, waifuData, remaining) {
         if (i.customId === "claim_waifu") {
           try {
             // --- CEK UANG USER SEBELUM CLAIM ---
-            const api = require("../../api_handler.js");
             const userData = await api.getUser(author.id, author.username);
             if ((userData.money || 0) < 100000) {
               return await response.edit({
@@ -515,7 +515,6 @@ async function handleMarry(message, args, client) {
     collector.on("collect", async (i) => {
       await i.deferUpdate();
       try {
-        const api = require("../../api_handler.js");
         const userData = await api.getUser(userId, message.author.username);
         if ((userData.money || 0) < 2000000) {
           return await response.edit({
@@ -653,7 +652,7 @@ async function handleRank(message, args, client) {
   }
 }
 
-module.exports = {
+export default {
   prefix: "waifu",
   category: "fun",
   aliases: ["w"],

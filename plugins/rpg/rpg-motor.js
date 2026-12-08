@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 const MOTOR_GRADES = {
   motorGrade1: {
@@ -21,15 +22,17 @@ const MOTOR_GRADES = {
     maxDurability: 350,
   },
 };
+export { MOTOR_GRADES };
 
 const BENSIN_PRICE = 500; // per 10 bensin
 const REPAIR_PRICE = 1000; // per 10 durability
 const SELL_PERCENT = 0.5; // 50% harga beli
 
-module.exports = {
+export default {
   prefix: "motor",
   category: "rpg",
   aliases: [],
+  MOTOR_GRADES,
   async execute(message, args, client) {
     const authorId = message.author.id;
     const authorUsername = message.author.username;

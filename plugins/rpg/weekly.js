@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js'); 
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 const weeklyMoneyReward = 25000; 
 const weeklyLimitReward = 2;
@@ -16,7 +17,7 @@ function msToTime(duration) {
     return `${days} hari ${hours} jam ${minutes} menit`;
 }
 
-module.exports = {
+export default {
   prefix: "weekly",
   category: "rpg",
   aliases: ["mingguan"],

@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 // Set untuk melacak pengguna yang sedang menjalankan misi
 const activeMissions = new Set();
@@ -16,7 +17,7 @@ function clockString(ms) {
     return [h, m, s].map(v => v.toString().padStart(2, '0')).join(':');
 }
 
-module.exports = {
+export default {
   prefix: "taxi",
   category: "rpg",
   aliases: [],

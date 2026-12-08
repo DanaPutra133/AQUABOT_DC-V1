@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 // Fungsi untuk format waktu
 function msToTime(duration) {
@@ -15,7 +16,7 @@ function msToTime(duration) {
     return timeString.trim() || "beberapa saat";
 }
 
-module.exports = {
+export default {
   prefix: "checkjail",
   category: "rpg",
   aliases: ["cj", "jailstatus", "cekpenjara"],

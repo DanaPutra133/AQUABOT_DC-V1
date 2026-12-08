@@ -1,5 +1,6 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+
 
 
 const EQUIPMENT_NAMES = {
@@ -17,7 +18,7 @@ function getEquipmentName(type, level) {
 }
 // ---
 
-module.exports = {
+export default {
   prefix: "inventory",
   category: "rpg",
   aliases: ["inv"],

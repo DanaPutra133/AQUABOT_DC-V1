@@ -1,10 +1,10 @@
-const {
+import {
   EmbedBuilder,
   AttachmentBuilder,
   PermissionsBitField,
-} = require("discord.js");
-const axios = require("axios");
-const config = require("../../config.js");
+} from "discord.js";
+import axios from 'axios';
+import config from '../../config.js';
 
 /**
  * =========================
@@ -561,7 +561,7 @@ async function handleAllStreak(message, client, args) {
  * COMMAND EXPORT
  * =========================
  */
-module.exports = {
+export default {
   prefix: "absen",
   category: "absen",
   aliases: [

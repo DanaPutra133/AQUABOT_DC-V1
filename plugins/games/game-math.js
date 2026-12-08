@@ -1,7 +1,8 @@
-const { EmbedBuilder } = require('discord.js');
-const fetch = require('node-fetch');
-const config = require("../../config");
-const api = require('../../api_handler.js');
+import { EmbedBuilder } from 'discord.js';
+import fetch from 'node-fetch';
+import config from '../../config.js';
+import api from '../../services/api-handler.js';
+
 
 const API_KEY = config.api.apiKey;
 
@@ -39,7 +40,7 @@ function normalizeAnswer(str) {
     return str.replace(/\s+/g, '').toLowerCase();
 }
 
-module.exports = {
+export default {
   prefix: "math",
   category: "game",
   aliases: ["mtk"],

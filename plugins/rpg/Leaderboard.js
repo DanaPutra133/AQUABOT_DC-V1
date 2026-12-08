@@ -1,6 +1,7 @@
-const { EmbedBuilder } = require('discord.js');
-const axios = require('axios');
-const config = require('../../config');
+import { EmbedBuilder } from 'discord.js';
+import axios from 'axios';
+import config from '../../config.js';
+
 
 /**
  * Fungsi untuk mengambil data leaderboard dari API
@@ -21,7 +22,7 @@ async function fetchLeaderboard(type) {
     }
 }
 
-module.exports = {
+export default {
   prefix: "leaderboard",
   category: "rpg",
   aliases: ["lb", "top", "rank"],

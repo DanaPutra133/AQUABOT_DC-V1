@@ -1,6 +1,7 @@
-const { EmbedBuilder } = require('discord.js');
-const api = require('../../api_handler.js');
-const config = require("../../config");
+import { EmbedBuilder } from 'discord.js';
+import api from '../../services/api-handler.js';
+import config from '../../config.js';
+
 
 // ==================== PUSAT DATA TOKO ====================
 // Untuk mengubah harga atau menambah item, cukup edit di sini!
@@ -23,6 +24,7 @@ const shopItems = {
     bandage: { name: 'Bandage', emoji: '💉', buyPrice: 10000, sellPrice: 5000, description: 'Memulihkan health.' },
     ganja: { name: 'Ganja', emoji: '☘️', buyPrice: 50000, sellPrice: 25000, description: 'Memulihkan banyak health.' },
 };
+export { shopItems };
 // =========================================================
 
 async function handleBuy(message, itemKey, amount) {
@@ -79,7 +81,7 @@ async function handleSell(message, itemKey, amount) {
     }
 }
 
-module.exports = {
+export default {
   prefix: "shop",
   category: "rpg",
   aliases: ["toko", "buy", "sell"],

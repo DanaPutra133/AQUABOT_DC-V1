@@ -263,19 +263,19 @@ export function registerDiscordEvents(client) {
       await command.execute(interaction, client);
     } catch (error) {
       await reportError(client, error, context);
-      try {
-        const response = {
-          content: `**Server Error**\n\nMohon jangan di-spam ya. Error sudah dicatat. Silakan laporkan ke admin menggunakan perintah \`${config.prefix}lapor\` atau \`/lapor\`.`,
-          ephemeral: true,
-        };
-        if (interaction.deferred || interaction.replied) {
-          await interaction.editReply(response);
-        } else {
-          await interaction.reply(response);
-        }
-      } catch (replyError) {
-        console.error("[ERROR REPORT] Failed to respond to interaction:", replyError);
-      }
+      // try {
+      //   const response = {
+      //     content: `**Server Error**\n\nMohon jangan di-spam ya. Error sudah dicatat. Silakan laporkan ke admin menggunakan perintah \`${config.prefix}lapor\` atau \`/lapor\`.`,
+      //     ephemeral: true,
+      //   };
+      //   if (interaction.deferred || interaction.replied) {
+      //     await interaction.editReply(response);
+      //   } else {
+      //     await interaction.reply(response);
+      //   }
+      // } catch (replyError) {
+      //   console.error("[ERROR REPORT] Failed to respond to interaction:", replyError);
+      // }
     }
   });
 

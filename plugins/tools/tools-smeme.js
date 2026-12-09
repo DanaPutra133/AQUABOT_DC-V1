@@ -7,8 +7,6 @@ import {
 } from "../../services/discord-attachments.js";
 import { postMediaForm } from "../../services/api-media.js";
 import {
-  createAnimatedSticker,
-  createImageSticker,
   getVideoDuration,
   MAX_STICKER_VIDEO_SECONDS,
 } from "../../services/sticker-converter.js";
@@ -27,6 +25,17 @@ function getMediaKind(attachment) {
   if ([".jpg", ".jpeg", ".png", ".webp"].includes(extension)) return "image";
   if ([".mp4", ".mov", ".m4v", ".webm"].includes(extension)) return "video";
   return null;
+}
+
+function getOutputExtension(contentType, fallback) {
+  if (!contentType) return fallback;
+  if (contentType.includes("png")) return "png";
+  if (contentType.includes("jpeg") || contentType.includes("jpg")) return "jpg";
+  if (contentType.includes("webp")) return "webp";
+  if (contentType.includes("gif")) return "gif";
+  if (contentType.includes("mp4")) return "mp4";
+  if (contentType.includes("webm")) return "webm";
+  return fallback;
 }
 
 async function removeProcessingMessage(message) {
@@ -61,7 +70,7 @@ export default {
     const attachment = await getMessageAttachment(message);
     if (!attachment) {
       return message.reply(
-        `Balas atau lampirkan gambar/video (maks. 20 detik untuk video).\n${examples}`,
+        `Balas atau lampirkan gambar/video (maks. ${MAX_STICKER_VIDEO_SECONDS} detik untuk video).\n${examples}`,
       );
     }
 
@@ -79,8 +88,8 @@ export default {
 
     const processingMessage = await message.reply(
       kind === "video"
-        ? "⏳ Membuat stiker meme animasi..."
-        : "⏳ Membuat stiker meme...",
+        ? "⏳ Membuat video meme..."
+        : "⏳ Membuat gambar meme...",
     );
 
     try {
@@ -122,17 +131,21 @@ export default {
         },
       );
 
-      const sticker =
-        kind === "video"
-          ? await createAnimatedSticker(result.buffer)
-          : await createImageSticker(result.buffer);
+      const outputExt = getOutputExtension(
+        result.contentType,
+        kind === "video" ? "mp4" : "png",
+      );
 
       await processingMessage.edit({
         content:
           kind === "video"
-            ? `✅ Stiker meme animasi WebP siap (maks. ${MAX_STICKER_VIDEO_SECONDS} detik, tanpa audio).`
-            : "✅ Stiker meme WebP siap.",
-        files: [new AttachmentBuilder(sticker, { name: "smeme.webp" })],
+            ? "✅ Video meme siap."
+            : "✅ Gambar meme siap.",
+        files: [
+          new AttachmentBuilder(result.buffer, {
+            name: `smeme.${outputExt}`,
+          }),
+        ],
       });
     } catch (error) {
       await removeProcessingMessage(processingMessage);

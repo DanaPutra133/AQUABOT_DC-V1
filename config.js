@@ -11,7 +11,7 @@ const config = {
   api: {
     baseUrl:
       process.env.API_BASE_URL?.trim() ||
-      "https://api.danafxc.my.id/api/proxy",
+      "https://api.aniqu.site/api/proxy",
     apiKey: process.env.API_KEY_DANA || "",
   },
   token: process.env.DISCORD_BOT_TOKEN || "",

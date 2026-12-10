@@ -8,7 +8,7 @@ const API_KEY = config.api.apiKey;
 
 const gameSessions = new Map();
 const initialAttempts = 3;
-const apiUrl = `https://api.danafxc.my.id/api/proxy/games?q=math&apikey=${API_KEY}`;
+const apiUrl = `https://api.aniqu.site/api/proxy/games?q=math&apikey=${API_KEY}`;
 
 const rewardAmounts = {
     noob: 1000, easy: 5000, medium: 25000, hard: 75000, master: 150000,

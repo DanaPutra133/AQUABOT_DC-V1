@@ -14,7 +14,7 @@ const similarityThreshold = 0.7;
 
 async function fetchQuestion() {
     try {
-        const response = await fetch(`https://api.danafxc.my.id/api/proxy/games?q=tebakbuah&apikey=${config.api.apiKey}`);
+        const response = await fetch(`https://api.aniqu.site/api/proxy/games?q=tebakbuah&apikey=${config.api.apiKey}`);
         if (!response.ok) throw new Error(`API returned status ${response.status}`);
         const data = await response.json();
         return data;

@@ -17,7 +17,7 @@ export default {
     const textToEncode = args.join(" ");
 
     if (!textToEncode) {
-        return message.reply("Masukkan teks atau URL yang ingin dijadikan QR code!\nContoh: `!qrcode https://api.danafxc.my.id`");
+        return message.reply("Masukkan teks atau URL yang ingin dijadikan QR code!\nContoh: `!qrcode https://api.aniqu.site`");
     }
 
     const processingMsg = await message.reply("⏳ Sedang membuat QR Code, mohon tunggu...");

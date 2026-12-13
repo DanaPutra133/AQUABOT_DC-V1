@@ -78,7 +78,7 @@ export default {
       //   );
       // }
 
-      const autoHint = generateHint(question.Jawaban);
+     const autoHint = question.Jawaban.trim().replace(/\B\w/g, "_");
 
       const gameEmbed = new EmbedBuilder()
         .setColor(0x9b59b6)
@@ -95,9 +95,9 @@ export default {
             value: `💰 ${rewardPoint.toLocaleString("id-ID")}`,
             inline: true,
           },
-          { 
-            name: "Hint", 
-            value: `🔎 \`${autoHint}\`` 
+          {
+            name: "Hint",
+            value: `🔎 \`${autoHint}\``,
           },
         )
         .setFooter({

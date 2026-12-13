@@ -176,9 +176,18 @@ export default {
             .setTitle(reason === "time" ? "⏰ Waktu Habis!" : "Menyerah...")
             .setDescription(
               `Jawaban yang benar adalah **${session.answer}**.\nKamu kehilangan **${penaltyAmount.toLocaleString("id-ID")}** Money.`,
-            )
-            .setImage(session.img);
-          await message.channel.send({ embeds: [loseEmbed] });
+            );
+
+          if (session.img?.trim()) {
+            loseEmbed.setImage(session.img.trim());
+          }
+
+          const loseMsg = await message.channel.send({ embeds: [loseEmbed] });
+
+          setTimeout(() => {
+            loseMsg.delete().catch(() => {});
+          }, 5000);
+
           try {
             await soalMsg.delete();
           } catch {}

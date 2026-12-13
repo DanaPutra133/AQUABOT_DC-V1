@@ -8,7 +8,7 @@ Bot Discord multifungsi berbasis Node.js yang modern dan kaya fitur. Dibuat untu
 | Ikon | Link                               | Deskripsi Singkat                                                                                                |
 | :--: | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 |  ▶️  | **https://youtu.be/Eog1H1CiAHw** | **Video tutorial setup** |
-|  🔗  | **https://api.aniqu.site/Aquabot** | **Profile Bot** |
+|  🔗  | **https://bot.danafxc.my.id** | **Profile Bot** |
  
 
 ## ✨ Fitur Unggulan

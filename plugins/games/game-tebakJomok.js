@@ -141,9 +141,17 @@ export default {
             .setTitle("Benar!")
             .setDescription(
               `✅ **Benar!** Jawabannya adalah **${session.answer}**.\nSelamat <@${winnerId}> dapat +**${rewardPoint.toLocaleString("id-ID")}** Money!`,
-            )
-            .setImage(session.img);
-          await msg.reply({ embeds: [winEmbed] });
+            );
+
+          if (session.img?.trim()) {
+            winEmbed.setImage(session.img.trim());
+          }
+
+          const winMsg = await msg.reply({ embeds: [winEmbed] });
+
+          setTimeout(() => {
+            winMsg.delete().catch(() => {});
+          }, 5000);
 
           try {
             await soalMsg.delete();

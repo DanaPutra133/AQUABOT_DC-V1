@@ -37,7 +37,7 @@ function generateHint(answer) {
 
 async function fetchQuestion() {
     try {
-        const response = await fetch(`https://api.aniqu.site/api/proxy/games?q=tebakJomok&apikey=${config.apikey_dana}`);
+        const response = await fetch(`https://api.aniqu.site/api/proxy/games?q=tebakJomok&apikey=${config.api.apiKey}`);
         if (!response.ok) throw new Error(`API returned status ${response.status}`);
         const data = await response.json();
         return data;

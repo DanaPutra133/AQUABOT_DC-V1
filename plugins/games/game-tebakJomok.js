@@ -72,11 +72,11 @@ export default {
       }
 
       const question = await fetchQuestion();
-      if (!question || !question.imgFilter || !question.Jawaban) {
-        return message.reply(
-          "❌ Maaf, gagal memulai permainan. Tidak bisa mengambil soal dari server saat ini.",
-        );
-      }
+      // if (!question || !question.imgFilter || !question.Jawaban) {
+      //   return message.reply(
+      //     "❌ Maaf, gagal memulai permainan. Tidak bisa mengambil soal dari server saat ini.",
+      //   );
+      // }
 
       const autoHint = generateHint(question.Jawaban);
 

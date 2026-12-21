@@ -4,7 +4,6 @@ import api from '../../services/api-handler.js';
 
 const weeklyMoneyReward = 25000; 
 const weeklyLimitReward = 2;
-const weeklydiamondtReward = 1; 
 const weeklyExp = 150; 
 const cooldown = 604800000; 
 
@@ -44,7 +43,6 @@ export default {
         }
         userData.money += weeklyMoneyReward;
         userData.limit += weeklyLimitReward;
-        userData.diamond += weeklydiamondtReward;
         userData.rpg.exp += weeklyExp;
         userData.lastWeekly = currentTime;
 
@@ -55,8 +53,8 @@ export default {
             .setAuthor({ name: message.author.username, iconURL: message.author.displayAvatarURL() })
             .setDescription(`Kamu mendapatkan hadiah mingguan spesial!`)
             .addFields(
-                { name: 'Hadiah yang Diterima', value: `💰 **+${weeklyMoneyReward.toLocaleString('id-ID')}** Money\n🎟️ **+${weeklyLimitReward}** Limit\n💎 **+${weeklydiamondtReward}** diamond\n **+${weeklyExp.toLocaleString('id-ID')}** Exp` },
-                { name: 'Total Milikmu Sekarang', value: `💰 **${userData.money.toLocaleString('id-ID')}** Money\n🎟️ **${userData.limit}** Limit\n💎 **+${userData.diamond}** diamond` }
+                { name: 'Hadiah yang Diterima', value: `💰 **+${weeklyMoneyReward.toLocaleString('id-ID')}** Money\n🎟️ **+${weeklyLimitReward}** Limit\n **+${weeklyExp.toLocaleString('id-ID')}** Exp` },
+                { name: 'Total Milikmu Sekarang', value: `💰 **${userData.money.toLocaleString('id-ID')}** Money\n🎟️ **${userData.limit}** Limit` }
             )
             .setFooter({ text: "Kembali lagi minggu depan untuk hadiah lainnya!" })
             .setTimestamp();

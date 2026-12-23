@@ -43,7 +43,8 @@ const shopItems = {
   mythic:    { name: 'Mythic Crate',    emoji: '✨', group: 'rare',     buyPrice: 50000,    sellPrice: 15000,    description: 'Lootbox mitos.' },
   legendary: { name: 'Legendary Crate', emoji: '👑', group: 'rare',     buyPrice: 10000000, sellPrice: 10000000, description: 'Lootbox legendaris.' },
   emas:      { name: 'Emas',            emoji: '🪙', group: 'rare',     buyPrice: 100000,   sellPrice: 100000,   description: 'Logam mulia bernilai tinggi.' },
-  diamond:   { name: 'Diamond',         emoji: '💎', group: 'rare',     buyPrice: 5000000,  sellPrice: 5000000,  description: 'Batu mulia langka.' }
+  emerald:  { name: 'Emerald',         emoji: '❇️', group: 'rare',     buyPrice: 1000000,  sellPrice: 1000000,  description: 'Batu mulia Berwarna hijau yang langka.' },
+  diamond:   { name: 'Diamond',         emoji: '💎', group: 'rare',     buyPrice: 5000000,  sellPrice: 5000000,  description: 'Batu mulia Berkilauan serbaguna yang langka.' }
 };
 export { shopItems };
 // =========================================================
@@ -54,6 +55,7 @@ const ITEM_ALIASES = {
   ramuan: 'potion',
   dm: 'diamond',
   berlian: 'diamond',
+  emerald: 'emerald',
   gold: 'emas',
   besi: 'iron',
   wood: 'kayu',

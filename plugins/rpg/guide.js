@@ -46,6 +46,7 @@ export default {
           value: "`!shop`, `!transfer <item> <jumlah> @user`",
         },
         { name: "🎰 Slot & Copet", value: "`!slot <jumlah>`, `!copet`" },
+        { name: "📝 cek pajak kamu dan dapatkan title nya", value: "`!pajak`, `!pajak`" },
         { name: "🗺️ Petualangan", value: "`!berpetualang start`" },
         { name: "⚔️ Bertarung", value: "`!bertarung @user <taruhan>`" },
         {
@@ -59,7 +60,7 @@ export default {
         },
         { name: "⛓️ Penjara", value: "`!penjara @user`, `!checkjail`" },
       )
-      .setFooter({ text: "Selamat bersenang-senang! ❤️🩵" });
+      .setFooter({ text: "Selamat bersenang-senang! 🩷🩵" });
 
     await message.reply({ embeds: [embed] });
   },

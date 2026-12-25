@@ -4,7 +4,7 @@ import api from '../../services/api-handler.js';
 const activeRequests = new Set(); // Anti-spam / race condition lock per userId
 
 const COOLDOWN_MS = 15 * 60 * 1000; // 15 menit
-const DURABILITY_COST = 2;
+const DURABILITY_COST = 5;
 const LOW_DURABILITY_THRESHOLD = 6;
 const MIN_WOOD = 5;
 const MAX_WOOD = 49; // Setara Math.floor(Math.random() * 45) + 5

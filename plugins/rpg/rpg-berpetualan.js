@@ -14,8 +14,8 @@ const COOLDOWN_MS = 15 * 60 * 1000;
 const IDLE_TIMEOUT_MS = 2 * 60 * 1000;
 const MAX_SESSION_MS = 10 * 60 * 1000;
 
-const HEALTH_COST = 2;
-const STAMINA_COST = 3;
+const HEALTH_COST = 10;
+const STAMINA_COST = 5;
 const DISEASE_CHANCE = 0.1; // 10% peluang penyakit langka saat menamatkan semua 10 area
 
 const AREA_DEFS = [

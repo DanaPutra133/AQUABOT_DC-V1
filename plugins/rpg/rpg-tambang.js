@@ -14,8 +14,8 @@ const COOLDOWN_MS = 15 * 60 * 1000;
 const IDLE_TIMEOUT_MS = 2 * 60 * 1000;
 const MAX_SESSION_MS = 10 * 60 * 1000;
 
-const DURABILITY_COST = 2; // Pickaxe berkurang 2 per area
-const STAMINA_COST = 1;    // Stamina berkurang 1 per area
+const DURABILITY_COST = 5; // Pickaxe berkurang 5 per area
+const STAMINA_COST = 3;    // Stamina berkurang 3 per area
 const HAZARD_CHANCE = 0.10; // 10% peluang keruntuhan kerikil kecil (set 0 untuk matikan)
 const HAZARD_DAMAGE = 2;
 

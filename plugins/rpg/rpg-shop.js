@@ -36,14 +36,14 @@ const shopItems = {
   batu:      { name: 'Batu',            emoji: '🪨', group: 'material', buyPrice: 2000,     sellPrice: 500,      description: 'Sumber daya dasar.' },
   string:    { name: 'String',          emoji: '🧵', group: 'material', buyPrice: 5000,     sellPrice: 1000,     description: 'Digunakan untuk mancing, dll.' },
   coal:      { name: 'Coal',            emoji: '⚫', group: 'material', buyPrice: 1000,     sellPrice: 500,      description: 'Bahan bakar untuk memasak.' },
-  sampah:    { name: 'Sampah',          emoji: '🗑️', group: 'material', buyPrice: null,     sellPrice: 10,       description: 'Bisa dijual, tidak bisa dibeli.' },
+  sampah:    { name: 'Sampah',          emoji: '🗑️', group: 'material', buyPrice: 100,     sellPrice: 1,       description: 'Bisa dijual, dibeli buat apa.' },
 
   common:    { name: 'Common Crate',    emoji: '📦', group: 'rare',     buyPrice: 5000,     sellPrice: 1000,     description: 'Lootbox biasa.' },
   uncommon:  { name: 'Uncommon Crate',  emoji: '🎁', group: 'rare',     buyPrice: 15000,    sellPrice: 5000,     description: 'Lootbox langka.' },
   mythic:    { name: 'Mythic Crate',    emoji: '✨', group: 'rare',     buyPrice: 50000,    sellPrice: 15000,    description: 'Lootbox mitos.' },
   legendary: { name: 'Legendary Crate', emoji: '👑', group: 'rare',     buyPrice: 10000000, sellPrice: 10000000, description: 'Lootbox legendaris.' },
   emas:      { name: 'Emas',            emoji: '🪙', group: 'rare',     buyPrice: 100000,   sellPrice: 100000,   description: 'Logam mulia bernilai tinggi.' },
-  emerald:  { name: 'Emerald',         emoji: '❇️', group: 'rare',     buyPrice: 1000000,  sellPrice: 1000000,  description: 'Batu mulia Berwarna hijau yang langka.' },
+  emerald:   { name: 'Emerald',         emoji: '❇️', group: 'rare',     buyPrice: 1000000,  sellPrice: 1000000,  description: 'Batu mulia Berwarna hijau yang langka.' },
   diamond:   { name: 'Diamond',         emoji: '💎', group: 'rare',     buyPrice: 5000000,  sellPrice: 5000000,  description: 'Batu mulia Berkilauan serbaguna yang langka.' }
 };
 export { shopItems };
